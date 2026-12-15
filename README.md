@@ -14,14 +14,14 @@
 flowchart LR
     A[AI Client] --> B[Chrome DevTools MCP]
     B -->|CDP| C[Your Website]
-    C -->|mcp-b/global| D[navigator.modelContext]
+    C -->|mcp-b/global| D[document.modelContext]
 
     B -.->|list_webmcp_tools| E[Discovers tools]
     B -.->|call_webmcp_tool| F[Executes tools]
 ```
 
-1. Your website loads [`@mcp-b/global`](https://www.npmjs.com/package/@mcp-b/global) which adds `navigator.modelContext`
-2. You register tools using `navigator.modelContext.registerTool()`
+1. Your website loads [`@mcp-b/global`](https://www.npmjs.com/package/@mcp-b/global) which adds `document.modelContext`
+2. You register tools using `document.modelContext.registerTool()`
 3. [Chrome DevTools MCP](https://docs.mcp-b.ai/packages/chrome-devtools-mcp) connects to Chrome and exposes `list_webmcp_tools` + `call_webmcp_tool`
 4. AI agents discover and call your tools
 
@@ -147,7 +147,7 @@ This quickstart includes 3 example tools in [`counter.js`](./counter.js):
 ```javascript
 import '@mcp-b/global';  // Must be first!
 
-navigator.modelContext.registerTool({
+document.modelContext.registerTool({
   name: "get_counter",
   description: "Returns the current counter value",
   inputSchema: { type: "object", properties: {} },
@@ -162,7 +162,7 @@ navigator.modelContext.registerTool({
 ### Tool with Parameters
 
 ```javascript
-navigator.modelContext.registerTool({
+document.modelContext.registerTool({
   name: "set_counter",
   description: "Sets the counter to the desired value",
   inputSchema: {
@@ -285,7 +285,7 @@ npm run benchmark:complex:direct
 
 | Problem | Solution |
 |---------|----------|
-| `navigator.modelContext is undefined` | Import `@mcp-b/global` before registering tools |
+| `document.modelContext is undefined` | Import `@mcp-b/global` before registering tools |
 | No tools found | Wait for page to fully load, check browser console |
 | Can't connect to Chrome | Ensure Chrome is running, check firewall settings |
 
