@@ -7,7 +7,7 @@ export function setupCounter(element) {
   element.addEventListener('click', () => setCounter(counter + 1))
   setCounter(0)
 
-  const registration = navigator.modelContext.registerTool({
+  const registration = document.modelContext.registerTool({
   name: "get_page_title",
   description: "Get current page title",
   inputSchema: { type: "object", properties: {} },
@@ -18,7 +18,7 @@ export function setupCounter(element) {
   }
 });
     
-navigator.modelContext.registerTool({
+document.modelContext.registerTool({
   name: 'get_counter',
   description: 'This will return the current value of the counter, call this before setting the counter',
   inputSchema: {
@@ -33,7 +33,7 @@ navigator.modelContext.registerTool({
   }
 });
 
-navigator.modelContext.registerTool({
+document.modelContext.registerTool({
   name: 'set_counter',
   description: 'This will set the counter to the desired value',
   inputSchema: {
